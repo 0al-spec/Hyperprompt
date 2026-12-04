@@ -181,6 +181,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      attestations: write
+      id-token: write
 
     steps:
       - name: Checkout release source
@@ -215,6 +217,11 @@ jobs:
               "hyperprompt-${version}-macos-arm64.tar.gz" \
               > SHA256SUMS
           )
+
+      - name: Attest release archives
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dist/*.tar.gz
 
       - name: Publish release
         env:

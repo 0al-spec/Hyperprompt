@@ -15,6 +15,7 @@ VERSIONED_ACTION = re.compile(r"^([^@\s]+)@v([0-9]+)$")
 MINIMUM_MAJORS = {
     "SwiftyLab/setup-swift": 1,
     "actions/cache": 5,
+    "actions/attest-build-provenance": 4,
     "actions/checkout": 6,
     "actions/deploy-pages": 5,
     "actions/download-artifact": 8,
